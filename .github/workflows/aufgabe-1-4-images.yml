@@ -9,7 +9,7 @@ jobs:
       image: alpine
     steps:
       - run: |
-          echo "Hi from ${{ github.job }}"
+          echo "Hi from ${{ github.job }}" asdfa
           cat /etc/os-release
 
   hi_busybox:
