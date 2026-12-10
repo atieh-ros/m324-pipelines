@@ -1,0 +1,19 @@
+name: 2.3 Variablen Workflow- und Job-Ebene
+
+on: push
+
+env:
+  EBENE: workflow
+
+jobs:
+  job_mit_eigener_variable:
+    runs-on: ubuntu-latest
+    env:
+      EBENE: job
+    steps:
+      - run: echo "EBENE = $EBENE"
+
+  job_ohne_eigene_variable:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "EBENE = $EBENE"

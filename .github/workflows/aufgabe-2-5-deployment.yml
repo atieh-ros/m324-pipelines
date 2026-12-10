@@ -1,0 +1,22 @@
+name: 2.5 Deployment
+
+on: push
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Job ${{ github.job }}"
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Job ${{ github.job }}"
+
+  deployment:
+    needs: test
+    if: github.ref_name == 'deployment'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Job ${{ github.job }}"

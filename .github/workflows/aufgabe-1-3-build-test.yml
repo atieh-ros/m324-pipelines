@@ -1,0 +1,26 @@
+name: 1.3 Build und Test
+
+on: push
+
+jobs:
+  build_1:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Job ${{ github.job }}"
+
+  build_2:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Job ${{ github.job }}"
+
+  test_1:
+    needs: [build_1, build_2]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Job ${{ github.job }}"
+
+  test_2:
+    needs: [build_1, build_2]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Job ${{ github.job }}"

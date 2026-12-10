@@ -1,0 +1,29 @@
+name: 1.4 Images
+
+on: push
+
+jobs:
+  hi_alpine:
+    runs-on: ubuntu-latest
+    container:
+      image: alpine
+    steps:
+      - run: |
+          echo "Hi from ${{ github.job }}"
+          cat /etc/os-release
+
+  hi_busybox:
+    runs-on: ubuntu-latest
+    container:
+      image: busybox
+    steps:
+      - run: |
+          echo "Hi from ${{ github.job }}"
+          uname -a
+
+  hi_default:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "Hi from ${{ github.job }}"
+          cat /etc/os-release

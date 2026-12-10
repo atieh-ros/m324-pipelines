@@ -1,0 +1,15 @@
+name: main
+
+on: push
+
+jobs:
+  print_name:
+    runs-on: ubuntu-latest
+    steps:
+      - run: 'echo "Aktueller Workflow: ${{ github.workflow }}"'
+
+  call_workflow_1:
+    uses: ./.github/workflows/workflow_1.yml
+
+  call_workflow_2:
+    uses: ./.github/workflows/workflow_2.yml

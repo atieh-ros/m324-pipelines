@@ -1,0 +1,25 @@
+name: 2.1 C++ Build und Test
+
+on: push
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ main.cpp -o hello
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hello
+          path: hello
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: hello
+      - run: |
+          chmod +x hello
+          ./hello
