@@ -66,7 +66,7 @@ Dateien: `.github/workflows/main.yml`, `workflow_1.yml`, `workflow_2.yml`
 
 2. **Printscreen:**
 
-   _Screenshot einfügen: Actions → Workflow `main` → Ansicht mit `print_name`, `call_workflow_1` und `call_workflow_2`_
+   ![Workflow main mit den Jobs print_name, call_workflow_1 und call_workflow_2](screenshots/2-2-main-workflow.png)
 
 ### 2.3 Variable auf Workflow-Ebene und auf Job-Ebene
 
@@ -106,6 +106,10 @@ Datei: `.github/workflows/aufgabe-2-5-deployment.yml`
    | `main` | `build` und `test` erfolgreich, `deployment` übersprungen (grau) |
    | `deployment` | `build`, `test` und `deployment` erfolgreich |
 
-   _Screenshot Branch main einfügen_
+   **Branch `main`:** Der Job `deployment` wird übersprungen.
 
-   _Screenshot Branch deployment einfügen_
+   ![Workflow 2.5 im Branch main](screenshots/2-5-branch-main.png)
+
+   **Branch `deployment`:** Alle drei Jobs laufen.
+
+   ![Workflow 2.5 im Branch deployment](screenshots/2-5-branch-deployment.png)
