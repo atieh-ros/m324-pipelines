@@ -113,3 +113,61 @@ Datei: `.github/workflows/aufgabe-2-5-deployment.yml`
    **Branch `deployment`:** Alle drei Jobs laufen.
 
    ![Workflow 2.5 im Branch deployment](screenshots/2-5-branch-deployment.png)
+
+---
+
+## Ablauf im Terminal (Git Bash)
+
+So wurde das Repository erstellt, auf GitHub hochgeladen und der Branch `deployment` angelegt. Alle Befehle wurden in Git Bash im Ordner `C:\Lehre\Donnerstag\M324\m324-pipelines` ausgeführt.
+
+### Schritt 1: Repository erstellen und ersten Commit machen
+
+![Terminal: Ordner vorbereiten, git init, git add und git commit](screenshots/terminal-1-init-commit.png)
+
+| Befehl | Was passiert? |
+|---|---|
+| `cd /c/Lehre/Donnerstag/M324/m324-pipelines` | Wechselt in den Projektordner. Alle weiteren Befehle laufen in diesem Ordner. |
+| `mkdir -p .github` | Erstellt den Ordner `.github`. `-p` heisst: keinen Fehler zeigen, wenn der Ordner schon existiert. |
+| `mv workflows .github/workflows` | Verschiebt den Ordner `workflows` nach `.github/workflows`. Nur dort erkennt GitHub die Workflow-Dateien. |
+| `git init -b main` | Macht aus dem Ordner ein neues, lokales Git-Repository. Es entsteht der versteckte Ordner `.git`. `-b main` heisst: Der erste Branch heisst `main`. |
+| `git add .` | Bereitet alle Dateien im Ordner für den nächsten Commit vor (stagen). Der Punkt `.` bedeutet: alle Dateien. |
+| `git commit -m "M324: Pipelines mit GitHub Actions"` | Speichert alle gestagten Dateien als ersten Commit (eine Version) mit dieser Beschreibung. Git zeigt: 11 Dateien, 284 neue Zeilen. `root-commit` heisst: Das ist der allererste Commit. |
+
+**Die Warnungen bei `git add .`:**
+`LF will be replaced by CRLF` ist kein Fehler. Linux und Windows speichern das Zeilenende unterschiedlich (Linux: `LF`, Windows: `CRLF`). Git sagt nur, dass es das Zeilenende auf Windows anpassen wird. Der Inhalt der Dateien ändert sich nicht.
+
+### Schritt 2: Auf GitHub hochladen und Branch deployment erstellen
+
+![Terminal: git remote, git push, Branch deployment](screenshots/terminal-2-push-deployment.png)
+
+| Befehl | Was passiert? |
+|---|---|
+| `git remote add origin git@github.com:atieh-ros/m324-pipelines.git` | Verbindet das lokale Repository mit dem Repository auf GitHub. `origin` ist der Name für das remote Repository. Der Link ist ein SSH-Link. |
+| `git push -u origin main` | Versucht, den Branch `main` zu GitHub zu schicken. **Fehler:** `Permission denied (publickey)`. Auf diesem Computer ist kein SSH Key bei GitHub hinterlegt. Darum lehnt GitHub die SSH-Verbindung ab. |
+| `git remote set-url origin https://github.com/atieh-ros/m324-pipelines.git` | Ändert den Link von `origin` von SSH auf HTTPS. Bei HTTPS meldet man sich mit dem GitHub-Konto im Browser an, ein SSH Key ist nicht nötig. |
+| `git push -u origin main` | Schickt den Branch `main` mit dem ersten Commit zu GitHub. Jetzt funktioniert es: `* [new branch] main -> main`. `-u` (upstream) merkt sich die Verbindung, darum reicht später ein einfaches `git push`. |
+| `git branch deployment` | Erstellt einen neuen Branch `deployment` auf dem aktuellen Stand von `main`. Man bleibt aber noch auf `main`. |
+| `git checkout deployment` | Wechselt in den Branch `deployment`. Git zeigt: `Switched to branch 'deployment'`. |
+| `git push --set-upstream origin deployment` | Schickt den neuen Branch zum ersten Mal zu GitHub und erstellt ihn dort. Dadurch starten alle Workflows im Branch `deployment`. GitHub schlägt zusätzlich einen Pull Request vor; das ist für diese Aufgabe nicht nötig. |
+| `git checkout main` | Wechselt zurück in den Branch `main`. |
+
+**Die Meldung `The authenticity of host 'github.com' can't be established`:**
+Der Computer hat sich zum ersten Mal per SSH mit GitHub verbunden und kennt GitHub noch nicht. Mit `yes` wird GitHub in die Liste der bekannten Server (`known_hosts`) aufgenommen. Der Fingerprint `SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU` ist der offizielle Fingerprint von GitHub.
+
+### Schritt 3: Screenshots hinzufügen und hochladen
+
+![Terminal: git add, git commit und git push mit den Screenshots](screenshots/terminal-3-screenshots-push.png)
+
+| Befehl | Was passiert? |
+|---|---|
+| `git checkout main` | Stellt sicher, dass man auf `main` ist. Git zeigt `Already on 'main'` und `M ANTWORTEN.md`: Die Datei `ANTWORTEN.md` wurde geändert (M = modified). |
+| `git add .` | Bereitet die geänderte `ANTWORTEN.md` und die neuen Screenshots für den Commit vor. |
+| `git commit -m "Add screenshots to ANTWORTEN.md"` | Speichert die Änderungen als zweiten Commit. Git zeigt: 4 Dateien geändert, 3 neue Bilder im Ordner `screenshots`. |
+| `git push` | Schickt den neuen Commit zu GitHub. Wegen `-u` aus Schritt 2 weiss Git schon, wohin. Git zeigt: `11221e5..02133b3 main -> main`, also vom ersten zum zweiten Commit. |
+
+### Stand nach Schritt 3
+
+| Branch | Commits |
+|---|---|
+| `main` | `11221e5` M324: Pipelines mit GitHub Actions → `02133b3` Add screenshots to ANTWORTEN.md |
+| `deployment` | `11221e5` M324: Pipelines mit GitHub Actions |
